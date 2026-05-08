@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Dota 2 Hub - Главная</title>
+    <link rel="icon" href="img/logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="heroes.html">Герои</a>
+        <a href="media.html">Видео</a>
+        <a href="community.html">Обсуждение</a>
+    </nav>
+
+    <header>
+        <h1>Добро пожаловать в мир Dota 2</h1>
+        <p>Dota 2 — это многопользовательская командная игра в жанре MOBA от Valve.</p>
+    </header>
+
+    <section class="carousel-container">
+        <div class="carousel">
+            <div class="slide active">
+                <img src="img/slide1.jpg" alt="Epic Battle">
+            </div>
+            <div class="slide">
+                <img src="img/slide2.jpg" alt="Heroes">
+            </div>
+            <div class="slide">
+                <img src="img/slide3.jpg" alt="The International">
+            </div>
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+
+            <span class="dot active" onclick="showSlide(0)"></span>
+            <span class="dot" onclick="showSlide(1)"></span>
+            <span class="dot" onclick="showSlide(2)"></span>
+        </div>
+    </section>
+
+    <main>
+        <h3>Об игре</h3>
+        <p>Две команды по пять игроков (Radiant и Dire) сражаются за уничтожение «Древнего» (Ancient) противника.</p>
+    </main>
+<script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function changeSlide(step) {
+            showSlide(currentSlide + step);
+        }
+
+        setInterval(() => changeSlide(1), 5000);
+    </script>
+
+    <script src="carousel.js"></script>
+</body>
+</html>

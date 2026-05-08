@@ -1,0 +1,78 @@
+body {
+    background-color: #1b1e21;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+nav {
+    background-color: #2c3e50;
+    padding: 15px;
+}
+
+nav a {
+    color: #e74c3c;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.heroes-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.hero-card {
+    background: #2c3e50;
+    padding: 15px;
+    border-radius: 8px;
+    width: 250px;
+}
+
+.hero-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.video-placeholder {
+    background: #333;
+    height: 300px;
+    margin: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #555;
+}
+
+form {
+    margin-bottom: 30px;
+}
+
+textarea, input {
+    width: 300px;
+    margin: 10px;
+    padding: 5px;
+}
